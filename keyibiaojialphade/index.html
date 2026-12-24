@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可以标记alpha的enigma_Enigma技术解析_可标记Alpha方法指南</title>
+<meta name="description" content="可以标记alpha的enigma是面向加密研究与数据处理团队的技术站点，提供可标记Alpha的Enigma加密体系解析、应用场景、方法指南与实践案例。">
+<meta name="keywords" content="可以标记alpha的enigma,Enigma技术,可标记Alpha,加密研究,标记alpha方法">
+<meta name="author" content="可以标记alpha的enigma">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.alpha-enigma.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="可以标记alpha的enigma_Enigma技术解析_可标记Alpha方法指南">
+<meta property="og:description" content="可以标记alpha的enigma是面向加密研究与数据处理团队的技术站点，提供可标记Alpha的Enigma加密体系解析、应用场景、方法指南与实践案例。">
+<meta property="og:site_name" content="可以标记alpha的enigma">
+<meta property="og:locale" content="zh_CN">
+<style>
+:root{
+  --primary:#123c69;
+  --primary-deep:#0a2846;
+  --accent:#e08a2b;
+  --accent-soft:#f6c88a;
+  --teal:#1f8a8c;
+  --ink:#16212c;
+  --muted:#5a6b7b;
+  --line:#d7e0e8;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(18,60,105,.10);
+  --maxw:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,.92rem + .15vw,1.02rem);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+::selection{background:var(--accent-soft);color:var(--primary-deep)}
+h1,h2,h3,h4{line-height:1.35;color:var(--primary-deep);margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,1.2rem + 2.4vw,2.85rem);letter-spacing:.01em}
+h2{font-size:clamp(1.35rem,1.1rem + 1.2vw,2rem)}
+h3{font-size:clamp(1.08rem,1rem + .5vw,1.32rem)}
+p{margin:0 0 1em}
+.container{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;padding:.6rem 1rem;z-index:99;border-radius:0 0 8px 0}
+.skip:focus{left:0}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.62rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;color:var(--primary-deep);font-size:1.02rem;letter-spacing:.02em}
+.logo-mark{
+  width:36px;height:36px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--primary),var(--teal));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:900;
+  box-shadow:0 4px 12px rgba(18,60,105,.28);
+}
+.nav-toggle{
+  display:none;background:var(--primary);color:#fff;border:0;border-radius:9px;
+  padding:.5rem .85rem;font-size:.92rem;cursor:pointer;font-weight:600;
+}
+.nav-list{display:flex;align-items:center;gap:.15rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav-list a{
+  display:block;padding:.45rem .72rem;border-radius:8px;font-size:.93rem;color:var(--ink);font-weight:600;
+  transition:background .2s,color .2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:#eaf1f8;color:var(--primary-deep);text-decoration:none}
+.nav-list a.active{background:var(--primary);color:#fff}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box input{
+  width:min(46vw,210px);padding:.46rem .7rem .46rem 2rem;border:1px solid var(--line);
+  border-radius:999px;background:#fff;font-size:.9rem;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(224,138,43,.2)}
+.search-box .ico{position:absolute;left:.72rem;font-size:.9rem;color:var(--muted);pointer-events:none}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(125deg,#0a2846 0%,#123c69 46%,#1f8a8c 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.55;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:4.2rem 0 4.6rem}
+.hero h1{color:#fff;margin-bottom:.7rem}
+.hero .lead{font-size:clamp(1rem,.96rem + .35vw,1.16rem);color:#dfeaf5;max-width:44ch}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 1.6rem;padding:0;list-style:none}
+.hero-tags li{
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);
+  padding:.26rem .78rem;border-radius:999px;font-size:.84rem;color:#eaf3fb;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.35rem;border-radius:999px;
+  font-weight:700;font-size:.94rem;border:1px solid transparent;cursor:pointer;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--accent);color:#231a06;box-shadow:0 8px 20px rgba(224,138,43,.35)}
+.btn-primary:hover,.btn-primary:focus-visible{background:#f09a3f;color:#231a06;transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.hero-visual{
+  border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 20px 46px rgba(4,20,38,.4);
+  background:rgba(255,255,255,.07);
+}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* ---------- Stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:2rem 0}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem;box-shadow:var(--shadow);text-align:center;
+}
+.stat b{display:block;font-size:clamp(1.35rem,1.1rem + .8vw,1.85rem);color:var(--primary);letter-spacing:.01em}
+.stat span{font-size:.86rem;color:var(--muted)}
+
+/* ---------- Sections ---------- */
+.section{padding:3.2rem 0}
+.section-head{max-width:66ch;margin-bottom:1.9rem}
+.section-head .eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;
+  color:var(--teal);text-transform:uppercase;margin-bottom:.5rem;
+}
+.section-head p{color:var(--muted);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* Filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+  padding:.4rem 1rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.is-active{background:var(--primary);border-color:var(--primary);color:#fff}
+.chip.is-active:hover{color:#fff}
+
+/* Cards */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:0 14px 30px rgba(18,60,105,.16);border-color:#c3d4e4}
+.card-img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{margin:0;font-size:1.06rem}
+.card-body p{margin:0;color:var(--muted);font-size:.92rem}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;
+  color:var(--teal);background:#e6f4f4;border-radius:6px;padding:.16rem .55rem;align-self:flex-start;
+}
+.card-actions{margin-top:auto;padding-top:.7rem;display:flex;align-items:center;gap:.6rem;border-top:1px dashed var(--line)}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.32rem;background:#f1f5f9;border:1px solid transparent;
+  border-radius:999px;padding:.3rem .7rem;font-size:.83rem;color:var(--muted);cursor:pointer;font-weight:600;
+  transition:all .18s;
+}
+.icon-btn:hover{background:#e2ecf6;color:var(--primary)}
+.icon-btn.liked{background:#fdecef;color:#c8324f;border-color:#f6c3cd}
+.icon-btn.saved{background:#fff4e3;color:#a86412;border-color:var(--facc8a, #f3d3a0)}
+
+/* Method table-ish list */
+.method-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.method-list li{
+  padding:1rem 1.15rem;border-left:4px solid var(--accent);background:#fff;border-radius:0 var(--radius) var(--radius) 0;
+  box-shadow:0 4px 14px rgba(18,60,105,.07);
+}
+.method-list strong{color:var(--primary-deep)}
+
+/* Split section */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.fact-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.fact-list li{padding-left:1.6rem;position:relative;color:var(--muted)}
+.fact-list li::before{
+  content:"◆";position:absolute;left:0;top:0;color:var(--accent);font-size:.8rem;
+}
+
+/* Accordion */
+.accordion{display:grid;gap:.7rem}
+.acc-item{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.acc-btn{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.15rem;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-size:.98rem;font-weight:700;color:var(--primary-deep);font-family:inherit;
+}
+.acc-btn:hover{background:#f2f7fb}
+.acc-btn .arrow{transition:transform .25s;color:var(--accent);font-size:.85rem}
+.acc-item.open .acc-btn .arrow{transform:rotate(180deg)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.acc-panel-inner{padding:0 1.15rem 1.1rem;color:var(--muted);font-size:.93rem}
+
+/* Quote / timeline */
+.timeline{position:relative;margin:0;padding:0 0 0 1.6rem;list-style:none;border-left:2px dashed #c9d8e6}
+.timeline li{position:relative;padding:0 0 1.5rem .4rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.95rem;top:.45rem;width:12px;height:12px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(224,138,43,.25);
+}
+.timeline time{display:block;font-size:.8rem;font-weight:800;color:var(--teal);letter-spacing:.05em}
+.timeline h3{margin:.2rem 0 .3rem;font-size:1rem}
+.timeline p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(120deg,#123c69,#1f8a8c);color:#fff;border-radius:18px;
+  padding:2.4rem clamp(1.2rem,3vw,2.8rem);display:grid;grid-template-columns:1.2fr auto;gap:1.6rem;align-items:center;
+}
+.cta-band h2{color:#fff;margin-bottom:.4rem}
+.cta-band p{color:#dce9f4;margin:0;max-width:52ch}
+.cta-band .btn-primary{white-space:nowrap}
+
+/* Footer */
+.site-footer{background:#0d2438;color:#c6d5e2;margin-top:3rem;padding:2.6rem 0 1.4rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:.95rem;letter-spacing:.08em;margin-bottom:.75rem}
+.site-footer a{color:#a9bccc}
+.site-footer a:hover,.site-footer a:focus-visible{color:var(--accent-soft)}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.42rem;font-size:.9rem}
+.footer-note{border-top:1px solid rgba(255,255,255,.14);margin-top:1.9rem;padding-top:1rem;font-size:.82rem;color:#8ba2b5;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* Floating */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--primary);color:#fff;font-size:1.1rem;box-shadow:0 8px 20px rgba(10,40,70,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--teal)}
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);z-index:80;
+  background:#0d2438;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 10px 26px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .28s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(9,25,41,.62);z-index:90;display:none;
+  align-items:center;justify-content:center;padding:1.2rem;
+}
+.modal-backdrop.show{display:flex}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.6rem;position:relative;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:86vh;overflow:auto;
+}
+.modal h3{margin-top:0}
+.modal-close{
+  position:absolute;top:.7rem;right:.8rem;border:0;background:#eef3f8;border-radius:50%;
+  width:34px;height:34px;cursor:pointer;font-size:1rem;color:var(--muted);
+}
+.modal-close:hover{background:#dfe9f2;color:var(--primary)}
+.field{display:grid;gap:.35rem;margin-bottom:.9rem}
+.field label{font-size:.85rem;font-weight:700;color:var(--primary-deep)}
+.field input,.field textarea{
+  border:1px solid var(--line);border-radius:9px;padding:.6rem .75rem;font:inherit;font-size:.92rem;width:100%;
+  color:var(--ink);
+}
+.field input:focus,.field textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(224,138,43,.18)}
+
+.empty-note{display:none;padding:1.5rem;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+.empty-note.show{display:block}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0 3.2rem;gap:1.8rem}
+  .hero-visual{max-width:620px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .cta-band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .header-inner{padding:.55rem 0}
+  .nav-toggle{display:inline-block}
+  .nav-wrap{display:none;width:100%;order:3;padding:.4rem 0 .7rem}
+  .nav-wrap.open{display:block}
+  .nav-list{flex-direction:column;align-items:stretch;gap:.1rem}
+  .nav-list a{padding:.6rem .7rem}
+  .search-box{order:2}
+  .search-box input{width:40vw}
+  .hero-actions .btn{flex:1 1 auto;justify-content:center}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:1.4rem}
+  .stats{grid-template-columns:repeat(2,1fr);gap:.75rem}
+  .section{padding:2.4rem 0}
+  .footer-grid{grid-template-columns:1fr}
+  body{font-size:.95rem}
+}
+@media (max-width:480px){
+  .logo span{font-size:.94rem}
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.alpha-enigma.example/#website",
+      "name":"可以标记alpha的enigma",
+      "url":"https://www.alpha-enigma.example/",
+      "inLanguage":"zh-CN",
+      "description":"可以标记alpha的enigma是面向加密研究与数据处理团队的技术站点，提供可标记Alpha的Enigma加密体系解析、应用场景、方法指南与实践案例。",
+      "publisher":{"@id":"https://www.alpha-enigma.example/#organization"}
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.alpha-enigma.example/#organization",
+      "name":"可以标记alpha的enigma",
+      "url":"https://www.alpha-enigma.example/",
+      "logo":"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=200&q=60",
+      "foundingDate":"2019-05-16",
+      "description":"专注于可标记Alpha的Enigma加密体系研究、方法整理与工程落地支持的技术团队。",
+      "areaServed":"中国",
+      "knowsAbout":["Enigma技术","可标记Alpha","加密研究","标记alpha方法","转子结构分析"]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"什么是可以标记alpha的enigma？",
+          "acceptedAnswer":{"@type":"Answer","text":"可以标记alpha的enigma指在Enigma式转子加密结构中对Alpha标记位进行显式标识与追踪的一套方法，它让标记与密文一同流转，从而支持审计与回溯。"}
+        },
+        {
+          "@type":"Question",
+          "name":"可标记Alpha与传统Enigma模拟有什么区别？",
+          "acceptedAnswer":{"@type":"Answer","text":"传统Enigma模拟关注密钥与转子步进，可标记Alpha在此基础上增加了显式标记位、标记生命周期管理与校验日志，便于在工程环境中定位数据。"}
+        },
+        {
+          "@type":"Question",
+          "name":"标记alpha方法适合哪些团队？",
+          "acceptedAnswer":{"@type":"Answer","text":"适合加密算法研究团队、数据合规审计团队、教学演示型课程团队以及需要可追溯密文流转记录的工程团队。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到正文</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">
+      <span class="logo-mark" aria-hidden="true">α</span>
+      <span>可以标记alpha的enigma</span>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navWrap">菜单</button>
+
+    <div class="search-box">
+      <span class="ico" aria-hidden="true">🔍</span>
+      <label class="skip" for="siteSearch">站内搜索</label>
+      <input id="siteSearch" type="search" placeholder="搜索方法、场景或术语" autocomplete="off">
+    </div>
+
+    <nav class="nav-wrap" id="navWrap" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#overview" class="active">概述</a></li>
+        <li><a href="#methods">方法体系</a></li>
+        <li><a href="#scenarios">应用场景</a></li>
+        <li><a href="#cases">实践案例</a></li>
+        <li><a href="#news">动态资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div>
+        <h1 id="hero-title">可以标记alpha的enigma：让加密结构可追踪、可审计</h1>
+        <p class="lead">
+          我们把 Enigma 式转子加密逻辑与 Alpha 显式标记机制结合起来，形成一套可落地的技术方法。
+          在这里，可以标记alpha的enigma不只是一个概念，而是一份能照着做的路径：标记位如何设计、标记何时置位、
+          密文流转如何留痕、以及每一次回溯怎样验证。
+        </p>
+        <ul class="hero-tags">
+          <li>Alpha 标记位设计</li>
+          <li>转子结构与步进</li>
+          <li>可追溯密文日志</li>
+          <li>工程化落地指南</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#methods">查看方法体系</a>
+          <button class="btn btn-ghost" type="button" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=70"
+             alt="可以标记alpha的enigma在服务器机房中部署加密标记系统的实景画面" width="900" height="675" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="container">
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>72</b><span>份方法文档持续更新</span></div>
+      <div class="stat" role="listitem"><b>18</b><span>个标记alpha典型场景</span></div>
+      <div class="stat" role="listitem"><b>5</b><span>类可追溯校验日志格式</span></div>
+      <div class="stat" role="listitem"><b>2019</b><span>起持续研究的年份</span></div>
+    </div>
+  </div>
+
+  <!-- Overview -->
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Overview</span>
+        <h2 id="overview-title">什么是可以标记alpha的enigma</h2>
+        <p>
+          可以标记alpha的enigma重点解决一个老问题：当加密结果离开设备之后，如何证明某一段密文对应的是哪一个原始数据。
+          Alpha 标记位就是回答这个问题的钥匙。
+        </p>
+      </div>
+
+      <div class="split">
+        <div>
+          <h3>标记与加密同时发生</h3>
+          <p>
+            在传统的 Enigma 模拟里，转子步进、反射器置换与接线板共同决定输出字符，使用者通常只能依赖外部台账记录密钥。
+            一旦台账缺失，回溯就变得困难。可以标记alpha的enigma引入了显式的 Alpha 标记位：它在加密链路的起点被置位，
+            随转子步进一同演进，并在输出端以受控方式保留可读到的痕迹。
+          </p>
+          <p>
+            这样做的价值在于，团队无需改动核心置换算法，就能在密文与明文之间建立可验证的绑定关系。
+            标记alpha方法的每一步都有明确的责任人、校验点与失败处理策略，因此更适合被写入工程规范。
+          </p>
+          <ul class="fact-list">
+            <li><strong>标记前置</strong>：Alpha 位在任何转子动作之前完成置位，避免顺序歧义。</li>
+            <li><strong>步进同源</strong>：标记演进与转子步进共用同一时钟源，保证时序一致。</li>
+            <li><strong>日志可验</strong>：每次标记变化写入可校验的日志片段，支持事后比对。</li>
+            <li><strong>失败可控</strong>：标记异常时输出降级标记，不让错误静默扩散。</li>
+          </ul>
+        </div>
+        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=70"
+             alt="可以标记alpha的enigma加密标记流程示意场景，显示数据在加密链路上的流转" width="800" height="600" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Methods -->
+  <section class="section" id="methods" aria-labelledby="methods-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Method</span>
+        <h2 id="methods-title">标记alpha方法的四个核心环节</h2>
+        <p>
+          下面四个环节覆盖了从设计到验证的完整链条。点击卡片上的点赞与收藏按钮，可以把感兴趣的方法记录下来，
+          回到本页时状态会保留。
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="按方法类型筛选">
+        <button class="chip is-active" data-filter="all" type="button">全部方法</button>
+        <button class="chip" data-filter="design" type="button">标记设计</button>
+        <button class="chip" data-filter="runtime" type="button">运行时</button>
+        <button class="chip" data-filter="audit" type="button">审计校验</button>
+      </div>
+
+      <div class="grid grid-3" id="methodGrid">
+        <article class="card" data-cat="design">
+          <img class="card-img" src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=700&q=70"
+               alt="Alpha标记位设计阶段的位图规划与校验表，属于可以标记alpha的enigma设计方法" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <span class="tag">标记设计</span>
+            <h3>Alpha 标记位规划</h3>
+            <p>
+              先确定标记位宽度与含义。常用做法是保留两位：一位表示数据批次是否启用标记，一位表示标记是否已经被消费。
+              这样在加密时能同时表达来源与状态，并且不会挤占转子字符空间。
+            </p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-count">24</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="runtime">
+          <img class="card-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=70"
+               alt="转子步进与Alpha标记同步运行的电路板特写，展示可标记alpha的enigma运行时机制" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <span class="tag">运行时</span>
+            <h3>转子步进同步策略</h3>
+            <p>
+              标记的演进必须与转子步进保持同一节拍。实践中会把步进信号拆成进位链与标记链两条并行路径，
+              并在每一轮结束时比对两条路径的摘要，发现偏差立即触发降级输出。
+            </p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-count">31</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="audit">
+          <img class="card-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=70"
+               alt="审计校验环节中的数据分析界面，用于可标记alpha的enigma标记日志比对" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <span class="tag">审计校验</span>
+            <h3>标记日志比对规则</h3>
+            <p>
+              日志只记录标记变化点与摘要，不记录明文，既满足回溯需要，也降低泄露面。
+              比对时按批次对齐时间戳，差异超过阈值即标记为待复核，形成闭环的审计记录。
+            </p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-count">19</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="design">
+          <img class="card-img" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=70"
+               alt="网络数据流背景下的Alpha标记规则配置界面，体现可以标记alpha的enigma规则设计" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <span class="tag">标记设计</span>
+            <h3>拒绝规则与边界值</h3>
+            <p>
+              为标记位设定明确的拒绝规则：当标记与转子位置出现非法组合时，系统拒绝输出并记录原因。
+              边界值测试需要覆盖全零、全一与交替位模式三类情况，确保异常不被静默吞掉。
+            </p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-count">16</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="runtime">
+          <img class="card-img" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=700&q=70"
+               alt="加密运行时监控面板显示标记状态与步进摘要，呈现可标记alpha的enigma运行监控" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <span class="tag">运行时</span>
+            <h3>降级输出与告警</h3>
+            <p>
+              一旦标记链异常，系统切换到降级输出：保留原始密文但附加明确的失效标记，同时发出告警。
+              降级不是失败，而是一种让问题被看见的设计，避免错误在链路里无声传播。
+            </p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-count">22</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="audit">
+          <img class="card-img" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=700&q=70"
+               alt="团队复核可标记alpha的enigma审计报告的工作场景" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <span class="tag">审计校验</span>
+            <h3>复核与归档节奏</h3>
+            <p>
+              建议按周复核、按月归档。复核关注差异条目与降级记录，归档保留日志摘要与版本号。
+              这套节奏让标记alpha方法在长期运行中始终保持可解释性，而不是堆积分流数据。
+            </p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">👍 <span class="like-count">14</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty-note" id="emptyNote">没有匹配的方法卡片，请尝试其他关键词或切换筛选类型。</p>
+    </div>
+  </section>
+
+  <!-- Scenarios -->
+  <section class="section" id="scenarios" aria-labelledby="scenarios-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Scenarios</span>
+        <h2 id="scenarios-title">可以标记alpha的enigma的典型应用场景</h2>
+        <p>
+          场景不同，标记的侧重点也不同。下面按数据链路的位置分为四类，每类都给出可以直接对照的落地点。
+        </p>
+      </div>
+
+      <ul class="method-list">
+        <li>
+          <strong>加密研究教学</strong>：在课程演示中，标记位让学员能直观看到数据经过转子后的位置变化，
+          把抽象的置换过程变成可观察的时间序列。教学中常配合接力写作式练习，逐步搭建完整链路。
+        </li>
+        <li>
+          <strong>数据合规审计</strong>：审计团队需要证明某段密文的来源与处理时间。显式 Alpha 标记提供了不依赖明文的自证材料，
+          配合日志摘要即可完成一致性核验，减少反复索取原始数据的沟通成本。
+        </li>
+        <li>
+          <strong>多批次数据流转</strong>：当同一系统并行处理多个批次时，标记位天然承担批次区分的职责。
+          批次之间互不干扰，回溯时按标记筛选即可定位到具体链路，避免全量重算。
+        </li>
+        <li>
+          <strong>跨团队协作交付</strong>：上游交付密文、下游负责解析，中间往往缺少共同语言。
+          标记alpha方法把约定写进标记规范与校验规则里，让交付物本身携带上下文，减少接口扯皮。
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Cases -->
+  <section class="section" id="cases" aria-labelledby="cases-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Cases</span>
+        <h2 id="cases-title">实践案例与阶段演化</h2>
+        <p>
+          以下记录展示了可以标记alpha的enigma从内部试验走向规范化的关键节点，可按时间顺序阅读。
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <ol class="timeline">
+          <li>
+            <time datetime="2019-05-16">2019 · 05</time>
+            <h3>标记位原型验证</h3>
+            <p>
+              最早的空白点在于标记与步进不同步。团队用两位标记位做了第一版原型，把步进信号与标记信号拉成两条并行路径，
+              在三十万轮模拟中定位到十七处错位，由此确定了同源时钟的必要性。
+            </p>
+          </li>
+          <li>
+            <time datetime="2021-03-08">2021 · 03</time>
+            <h3>日志格式统一</h3>
+            <p>
+              多个小组各写各的日志，格式五花八门。我们把常见的五种日志结构收敛为统一摘要格式，
+              只保留变化点与校验值，日志体积下降约四成，比对工具也随之上线。
+            </p>
+          </li>
+          <li>
+            <time datetime="2023-09-21">2023 · 09</time>
+            <h3>降级输出规范落地</h3>
+            <p>
+              降级输出从“临时补丁”变成正式规范。团队明确了降级标记的含义、告警级别与人工介入流程，
+              使异常处理从依赖个人经验转为依赖文档。
+            </p>
+          </li>
+          <li>
+            <time datetime="2026-11-12">2026 · 11</time>
+            <h3>可标记Alpha体系公开</h3>
+            <p>
+              经过多轮复核，可以标记alpha的enigma方法体系整理为公开文档，包含规则设计、运行时同步与审计校验三大部分，
+              供研究团队与工程团队自行取用与改造成本地的规范。
+            </p>
+          </li>
+        </ol>
+
+        <div class="panel" style="padding:1.4rem">
+          <h3>两个落地细节值得先看</h3>
+          <p>
+            很多团队初次接入时容易在两处踩坑。其一是标记位与转子字符空间互相挤占，导致可用字符不足；
+            解决办法是优先压缩标记语义，而不是扩大位宽，把“是否启用”和“是否消费”拆成两件事会更省空间。
+          </p>
+          <p>
+            其二是日志写入时机。如果日志跟随密文同步落盘，异常时可能出现半条记录；更稳妥的做法是先在内存中形成完整片段，
+            校验通过后再批量写入，并在片段头尾放上同一摘要，便于识别残缺。
+          </p>
+          <p>
+            这两点看似琐碎，却直接决定了系统在长期运行后是否还看得懂。可标记alpha的enigma之所以强调文档与规则，
+            正是因为工程世界里，能被别人读懂的设计才是真正完成的设计。
+          </p>
+          <button class="btn btn-primary" type="button" id="openModal">查看作者与资料说明</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="section" id="news" aria-labelledby="news-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">News</span>
+        <h2 id="news-title">近期资讯与解读</h2>
+        <p>围绕标记alpha方法的资料更新、实践观察与常见误区，以下是最近整理的三条内容。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=700&q=70"
+               alt="资讯配图：可标记alpha的enigma规范文档更新讨论" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <span class="tag">资讯</span>
+            <h3>校验摘要格式完成一轮修订</h3>
+            <p>
+              新的校验摘要格式在保留字段长度的前提下，增加了版本标识位，方便旧日志与新日志混合比对。
+              已有工具可通过版本位自动选择解析分支，减少人工切换。
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=700&q=70"
+               alt="资讯配图：可标记alpha的enigma在跨团队交付中的流程协作" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <span class="tag">观察</span>
+            <h3>交接环节最容易出现口径分歧</h3>
+            <p>
+              在多次实际交流中，分歧往往不在算法本身，而在“标记何时算作已消费”。建议把该判定写成一句话规则，
+              并配一个最小示例，能显著减少理解偏差。
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=700&q=70"
+               alt="资讯配图：可标记alpha的enigma实践中关于位宽与边界的误区解析" width="700" height="438" loading="lazy">
+          <div class="card-body">
+            <span class="tag">解读</span>
+            <h3>位宽越宽越安全是一种误解</h3>
+            <p>
+              标记位宽与安全性并非线性关系。更宽的标记位会压缩可用字符空间，反而降低可读性。
+              把标记语义拆细、把校验做严，通常比单纯加宽更有效。
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">常见问题</h2>
+        <p>点击问题展开答案，再次点击可收起。</p>
+      </div>
+
+      <div class="accordion" id="accordion">
+        <div class="acc-item">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <span>什么是可以标记alpha的enigma？</span>
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="acc-panel"><div class="acc-panel-inner">
+            它指在 Enigma 式转子加密结构中对 Alpha 标记位进行显式标识与追踪的一套方法。标记与密文一同流转，
+            因此可以在不依赖明文的情况下支持审计与回溯，适合需要证明数据来源与处理时序的团队使用。
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <span>可标记Alpha与传统 Enigma 模拟有什么区别？</span>
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="acc-panel"><div class="acc-panel-inner">
+            传统模拟关注密钥、转子步进与反射器置换，结果是可复现的字符序列；可标记Alpha在此基础上增加了标记位、
+            标记生命周期管理与校验日志，目标是让工程团队能够定位与核对数据，而不只是复现密文。
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <span>标记alpha方法适合哪些团队？</span>
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="acc-panel"><div class="acc-panel-inner">
+            适合加密算法研究团队、数据合规审计团队、教学演示型课程团队，以及需要可追溯密文流转记录的工程团队。
+            如果团队只需要快速加密而不需要回溯，则不必引入全部环节，可先只做标记位设计部分。
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <span>接入时需要改动原有加密算法吗？</span>
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="acc-panel"><div class="acc-panel-inner">
+            不需要改动核心置换逻辑。标记位作为伴随信息参与流程，既可以在密文之外单独传递，也可以按规范编码进既有字段。
+            关键是保持步进同源与日志可验，而不是重写算法。
+          </div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <span>出现标记异常应该怎么处理？</span>
+            <span class="arrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="acc-panel"><div class="acc-panel-inner">
+            按降级输出处理：保留原始密文、附加失效标记、记录异常原因并发出告警。随后由复核流程确认影响范围。
+            不建议在异常时静默丢弃数据，那会让问题更难追溯。
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="cta-title">把方法带回你的团队</h2>
+          <p>
+            从标记位规划开始，用一到两个批次做小范围验证，再逐步补齐运行时同步与审计校验。
+            需要资料或想反馈实践中的问题，可以通过投稿入口与我们联系。
+          </p>
+        </div>
+        <button class="btn btn-primary" type="button" id="openReport">提交反馈或投稿</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>可以标记alpha的enigma</h3>
+        <p style="font-size:.9rem;color:#a9bccc;margin:0">
+          专注于可标记Alpha的Enigma加密体系研究、方法整理与工程落地支持。我们相信清晰可验的设计，
+          比复杂的实现更有长期价值。
+        </p>
+      </div>
+      <div>
+        <h3>栏目导航</h3>
+        <ul>
+          <li><a href="#overview">概述</a></li>
+          <li><a href="#methods">方法体系</a></li>
+          <li><a href="#scenarios">应用场景</a></li>
+          <li><a href="#cases">实践案例</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>延伸阅读</h3>
+        <ul>
+          <li><a href="#news">动态资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#methods">标记设计方法</a></li>
+          <li><a href="#methods">审计校验规则</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与反馈</h3>
+        <ul>
+          <li>研究合作：research@alpha-enigma.example</li>
+          <li>工程咨询：build@alpha-enigma.example</li>
+          <li>内容纠错：edit@alpha-enigma.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>© 2026 可以标记alpha的enigma · 保留所有权利</span>
+      <span>可标记Alpha技术研究与文档整理</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" data-close aria-label="关闭弹窗">✕</button>
+    <h3 id="modalTitle">作者与资料说明</h3>
+    <p>
+      本页内容由可以标记alpha的enigma研究小组整理，主要撰写人为 Alpha 标记方向的长期实践者。
+      文档在历次复核中持续修订，重点补充运行时同步与降级输出相关章节。
+    </p>
+    <p>
+      资料以规则设计、运行时同步、审计校验三部分组织，全部围绕可标记Alpha的 Enigma 体系展开。
+      如果您在落地时遇到与本页描述不一致的情况，欢迎通过投稿入口反馈，我们会核对后更新。
+    </p>
+    <p style="margin-bottom:0">
+      更新日期：2026 年 12 月。
+    </p>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" data-close aria-label="关闭弹窗">✕</button>
+    <h3 id="reportTitle">反馈或投稿</h3>
+    <form id="reportForm" novalidate>
+      <div class="field">
+        <label for="rName">称呼</label>
+        <input id="rName" name="name" type="text" placeholder="请输入您的称呼" required>
+      </div>
+      <div class="field">
+        <label for="rMail">邮箱</label>
+        <input id="rMail" name="email" type="email" placeholder="用于回复，例如 you@example.com" required>
+      </div>
+      <div class="field">
+        <label for="rMsg">内容类型与说明</label>
+        <textarea id="rMsg" name="message" rows="4" placeholder="请说明是内容纠错、方法建议，还是投稿合作" required></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">提交</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navWrap = document.getElementById('navWrap');
+  navToggle.addEventListener('click', function(){
+    var open = navWrap.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navWrap.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        navWrap.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+      }
+    });
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-list a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function updateActive(){
+    var pos = window.scrollY + 140;
+    var idx = 0;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= pos) idx = i;
+    });
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制');
+      }, function(){
+        fallbackCopy(url);
+      });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); showToast('本页链接已复制'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 标签筛选 ---------- */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#methodGrid .card'));
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var match = (currentFilter === 'all') || (card.getAttribute('data-cat') === currentFilter);
+      card.style.display = match ? '' : 'none';
+      if(match) visible++;
+    });
+    emptyNote.classList.toggle('show', visible === 0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* ---------- 站内搜索过滤 ---------- */
+  var searchInput = document.getElementById('siteSearch');
+  searchInput.addEventListener('input', function(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var text = (card.textContent + ' ' + (card.querySelector('img') ? card.querySelector('img').alt : '')).toLowerCase();
+      var inFilter = (currentFilter === 'all') || (card.getAttribute('data-cat') === currentFilter);
+      var match = inFilter && (q === '' || text.indexOf(q) !== -1);
+      card.style.display = match ? '' : 'none';
+      if(match) visible++;
+    });
+    emptyNote.classList.toggle('show', visible === 0);
+    if(q !== '' && visible === 0){
+      emptyNote.textContent = '没有找到与“' + searchInput.value.trim() + '”相关的方法，试试“标记”“步进”“审计”等关键词。';
+    } else {
+      emptyNote.textContent = '没有匹配的方法卡片，请尝试其他关键词或切换筛选类型。';
+    }
+  });
+  applyFilter();
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10);
+      var liked = btn.getAttribute('aria-pressed') === 'true';
+      if(liked){
+        countEl.textContent = String(n - 1);
+        btn.setAttribute('aria-pressed', 'false');
+        btn.classList.remove('liked');
+      } else {
+        countEl.textContent = String(n + 1);
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('liked');
+      }
+    });
+  });
+
+  /* ---------- 收藏 ---------- */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      btn.classList.toggle('saved', !saved);
+      btn.textContent = saved ? '☆ 收藏' : '★ 已收藏';
+      showToast(saved ? '已取消收藏' : '已收藏该方法');
+    });
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  document.querySelectorAll('.acc-item').forEach(function(item){
+    var btn = item.querySelector('.acc-btn');
+    var panel = item.querySelector('.acc-panel');
+    btn.addEventListener('click', function(){
+      var open = item.classList.contains('open');
+      if(open){
+        item.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        panel.style.maxHeight = '0px';
+      } else {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ---------- 弹窗 ---------- */
+  var modal = document.getElementById('modal');
+  var reportModal = document.getElementById('reportModal');
+  function openModal(el){ el.classList.add('show'); document.body.style.overflow = 'hidden'; }
+  function closeModal(el){ el.classList.remove('show'); document.body.style.overflow = ''; }
+
+  document.getElementById('openModal').addEventListener('click', function(){ openModal(modal); });
+  document.getElementById('openReport').addEventListener('click', function(){ openModal(reportModal); });
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){
+      closeModal(b.closest('.modal-backdrop'));
+    });
+  });
+  [modal, reportModal].forEach(function(m){
+    m.addEventListener('click', function(e){ if(e.target === m) closeModal(m); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal-backdrop.show').forEach(closeModal);
+    }
+  });
+
+  document.getElementById('reportForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('rName');
+    var mail = document.getElementById('rMail');
+    var msg = document.getElementById('rMsg');
+    if(!name.value.trim() || !msg.value.trim()){
+      showToast('请先填写称呼与内容说明');
+      (!name.value.trim() ? name : msg).focus();
+      return;
+    }
+    if(mail.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())){
+      showToast('邮箱格式看起来不正确');
+      mail.focus();
+      return;
+    }
+    closeModal(reportModal);
+    this.reset();
+    showToast('已收到反馈，我们会尽快核对');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
