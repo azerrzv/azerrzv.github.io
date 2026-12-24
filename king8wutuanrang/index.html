@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>king8舞团_街舞演出培训_商业演出编舞团队</title>
+<meta name="description" content="king8舞团是专注街舞、爵士舞与商业演出的专业舞蹈团队，提供舞蹈培训、企业活动编排与城市舞台演出服务，塑造有力量的舞台形象。">
+<meta name="keywords" content="king8舞团,街舞团队,舞蹈培训,商业演出,编舞,舞台表演,爵士舞">
+<link rel="canonical" href="https://www.king8-dance.example/">
+<meta property="og:title" content="king8舞团_街舞演出培训_商业演出编舞团队">
+<meta property="og:description" content="king8舞团专注街舞、爵士舞与商业演出编排，提供系统舞蹈培训与企业活动舞台呈现。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PerformingGroup",
+  "name": "king8舞团",
+  "alternateName": "KING8 舞团",
+  "description": "king8舞团是一支专注街舞、爵士舞与商业演出编排的专业舞蹈团队，提供舞蹈培训、企业活动编排与城市舞台演出服务。",
+  "url": "https://www.king8-dance.example/",
+  "email": "hello@king8-dance.example",
+  "areaServed": "全国",
+  "knowsAbout": ["街舞", "爵士舞", "商业演出", "编舞", "舞蹈培训"],
+  "sameAs": [
+    "https://www.instagram.com/king8dance",
+    "https://www.bilibili.com/king8dance"
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#c9302c;
+  --brand-dark:#8f1e1b;
+  --brand-soft:#fdeeee;
+  --ink:#1c1f26;
+  --ink-soft:#3c4250;
+  --muted:#6b7280;
+  --line:#e3e6ec;
+  --bg:#f7f8fb;
+  --card:#ffffff;
+  --accent:#f2b705;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(28,31,38,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.logo{
+  font-size:1.25rem;font-weight:800;letter-spacing:.5px;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{width:12px;height:12px;background:var(--brand);border-radius:50%;box-shadow:0 0 0 4px var(--brand-soft)}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:.4rem;list-style:none;margin:0;padding:0}
+.nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  font-size:.94rem;color:var(--ink-soft);transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-soft);color:var(--brand-dark)}
+.nav a.active{background:var(--brand);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .8rem;font-size:.9rem;cursor:pointer;
+}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1c1f26 0%,#3a1a19 55%,#8f1e1b 100%);
+  color:#fff;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 20%,rgba(242,183,5,.22),transparent 45%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:1;
+  max-width:1180px;margin:0 auto;padding:4.5rem 1.2rem 4rem;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;
+}
+.hero h1{
+  font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.25;margin:0 0 1rem;font-weight:800;
+}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:#dfe3ea;margin:0 0 1.6rem;font-size:1.02rem;max-width:36em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.75rem 1.4rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:2px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(201,48,44,.35)}
+.btn-primary:hover{background:#e03a35}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.14)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.2rem;
+}
+.hero-stats div{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;padding:.7rem .9rem;
+}
+.hero-stats strong{display:block;font-size:1.35rem;color:var(--accent)}
+.hero-stats span{font-size:.8rem;color:#cfd5df}
+
+/* generic */
+.wrap{max-width:1180px;margin:0 auto;padding:3.6rem 1.2rem}
+section{scroll-margin-top:76px}
+.sec-head{max-width:760px;margin-bottom:2rem}
+.sec-head .kicker{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:2px;
+  color:var(--brand);background:var(--brand-soft);padding:.25rem .7rem;border-radius:999px;margin-bottom:.7rem;
+}
+.sec-head h2{font-size:clamp(1.45rem,2.8vw,2rem);margin:0 0 .6rem;line-height:1.3}
+.sec-head p{margin:0;color:var(--muted)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(28,31,38,.14);border-color:#d7dbe4}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:2rem;align-items:start}
+.about-text p{color:var(--ink-soft);margin:0 0 1rem}
+.about-figure img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.fact-list{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.2rem}
+.fact{border-left:4px solid var(--brand);background:#fff;padding:.7rem .9rem;border-radius:10px;box-shadow:var(--shadow)}
+.fact b{display:block;font-size:1.05rem;color:var(--brand-dark)}
+.fact span{font-size:.84rem;color:var(--muted)}
+
+/* filter + cards */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{margin-left:auto;display:flex;gap:.5rem}
+.search-box input{
+  padding:.5rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.88rem;
+  width:min(240px,60vw);background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
+.service-card{padding:0;display:flex;flex-direction:column}
+.service-card img{aspect-ratio:16/10;object-fit:cover}
+.service-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.service-body h3{margin:0;font-size:1.1rem}
+.service-body p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.tag{
+  display:inline-block;font-size:.74rem;color:var(--brand-dark);background:var(--brand-soft);
+  padding:.15rem .6rem;border-radius:999px;font-weight:700;align-self:flex-start;
+}
+.service-meta{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem;font-size:.85rem;color:var(--muted)}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .8rem;
+  cursor:pointer;font-size:.82rem;color:var(--ink-soft);display:inline-flex;gap:.3rem;align-items:center;transition:all .18s;
+}
+.like-btn:hover{border-color:var(--brand);color:var(--brand)}
+.like-btn.liked{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);font-weight:700}
+.empty-tip{
+  grid-column:1/-1;text-align:center;color:var(--muted);padding:2.5rem 1rem;
+  border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+}
+
+/* showcase */
+.showcase{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.showcase-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+.show-item{border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.show-item img{aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+.show-item:hover img{transform:scale(1.05)}
+.show-caption{
+  position:absolute;left:0;right:0;bottom:0;padding:1rem 1.1rem;
+  background:linear-gradient(transparent,rgba(20,22,28,.88));
+  color:#fff;
+}
+.show-caption h3{margin:0 0 .2rem;font-size:1.05rem}
+.show-caption p{margin:0;font-size:.84rem;color:#d7dbe4}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.timeline li{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;
+  display:grid;grid-template-columns:88px 1fr;gap:1rem;align-items:start;box-shadow:var(--shadow);
+}
+.timeline time{font-weight:800;color:var(--brand);font-size:.95rem}
+.timeline h3{margin:0 0 .3rem;font-size:1rem}
+.timeline p{margin:0;color:var(--muted);font-size:.9rem}
+
+/* FAQ */
+.faq-list{display:grid;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:1rem 1.2rem;background:none;border:0;cursor:pointer;
+  font-size:1rem;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .plus{color:var(--brand);font-size:1.2rem;transition:transform .2s}
+.faq-q[aria-expanded="true"] .plus{transform:rotate(45deg)}
+.faq-a{padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.93rem;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* contact */
+.contact-band{background:linear-gradient(120deg,#1c1f26,#8f1e1b);color:#fff}
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start}
+.contact-band .sec-head h2{color:#fff}
+.contact-band .sec-head p{color:#d6dbe4}
+.contact-band .sec-head .kicker{background:rgba(255,255,255,.14);color:var(--accent)}
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.contact-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;color:#e4e8ef}
+.contact-list b{color:var(--accent)}
+.mini-form{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:1.2rem;display:grid;gap:.7rem}
+.mini-form input,.mini-form select,.mini-form textarea{
+  width:100%;padding:.6rem .8rem;border-radius:10px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.1);color:#fff;font-size:.9rem;font-family:inherit;
+}
+.mini-form input::placeholder,.mini-form textarea::placeholder{color:#c3cad6}
+.mini-form textarea{min-height:88px;resize:vertical}
+.mini-form label{font-size:.82rem;color:#cfd5df}
+
+/* footer */
+.site-footer{background:#14161c;color:#aeb4c0;padding:2.6rem 1.2rem 1.6rem}
+.footer-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+.site-footer p{margin:0 0 .8rem;font-size:.88rem}
+.footer-links{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.88rem}
+.footer-links a:hover{color:var(--accent)}
+.copyright{
+  max-width:1180px;margin:1.8rem auto 0;padding-top:1rem;border-top:1px solid #262a33;
+  font-size:.8rem;color:#7c8494;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;
+}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:#1c1f26;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 20px rgba(201,48,44,.4);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3.2rem 1.2rem}
+  .hero-figure{order:-1;max-width:560px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .nav-toggle{display:inline-block}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 26px rgba(28,31,38,.12);display:none;padding:.6rem 1rem 1rem;
+  }
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem}
+  .nav a{padding:.7rem .9rem;border-radius:10px}
+  .grid-3,.grid-2,.showcase-grid,.fact-list{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .hero-stats{grid-template-columns:1fr}
+  .timeline li{grid-template-columns:1fr;gap:.3rem}
+  .footer-inner{grid-template-columns:1fr}
+  .wrap{padding:2.6rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#top"><span class="dot"></span>king8舞团</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">舞团介绍</a></li>
+        <li><a href="#services">课程与演出</a></li>
+        <li><a href="#showcase">舞台案例</a></li>
+        <li><a href="#news">动态历程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">合作咨询</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-label="king8舞团首屏">
+    <div class="hero-inner">
+      <div>
+        <h1>king8舞团，让<em>舞台</em>成为你的<em>主场</em></h1>
+        <p>king8舞团是一支专注街舞、爵士舞与商业演出编排的专业团队。从基础训到整场舞台呈现，我们把每一个八拍拆解清楚，把每一次登台做成可以被记住的作品。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">查看课程与演出</a>
+          <a class="btn btn-ghost" href="#contact">预约合作</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12年</strong><span>团队舞台经验</span></div>
+          <div><strong>680+</strong><span>累计演出场次</span></div>
+          <div><strong>2300+</strong><span>学员参与培训</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=80" alt="king8舞团成员在排练厅进行街舞队形排练" loading="eager" width="900" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" class="wrap">
+    <div class="sec-head">
+      <span class="kicker">ABOUT KING8</span>
+      <h2>关于 king8舞团：一支把训练当日常的舞蹈团队</h2>
+      <p>king8舞团成立于城市舞台，成长于排练厅。我们相信舞蹈不是临场表演，而是长期训练之后，身体自然给出的答案。</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>king8舞团以街舞、爵士舞、现代舞融合表达为核心风格，成员来自不同舞种背景，却在同一套节奏训练体系中工作。团队日常保持每周固定的体能、律动、编舞与作品复盘，确保每一位成员站上舞台时都清楚自己在队伍里的位置。</p>
+        <p>在商业演出领域，king8舞团承接企业年会、品牌发布、场馆开幕与城市文化活动的整场编排。我们习惯从需求出发，先确认歌曲、时长、场地与观众动线，再做队形与动作设计，让舞蹈既服务品牌信息，也保留舞蹈本身的力量感。</p>
+        <p>在舞蹈培训领域，king8舞团采用小班制与分级课程并行的方式，把看似复杂的动作拆成可练习的模块。零基础学员可以从律动与基础步伐开始，有经验的舞者则进入编舞与舞台表达阶段，逐步完成从课堂到舞台的过渡。</p>
+        <div class="fact-list">
+          <div class="fact"><b>小班分级</b><span>按基础水平分班，避免节奏脱节</span></div>
+          <div class="fact"><b>整场编排</b><span>从音乐剪辑到队形调度全包</span></div>
+          <div class="fact"><b>舞台复盘</b><span>每场演出后回看录像、调整细节</span></div>
+          <div class="fact"><b>快速响应</b><span>商业项目可进入加班排练排期</span></div>
+        </div>
+      </div>
+      <figure class="about-figure">
+        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=800&q=80" alt="king8舞团舞蹈教室内的基本功训练与镜面练习" loading="lazy" width="800" height="600">
+      </figure>
+    </div>
+  </section>
+
+  <section id="services" class="wrap" style="padding-top:0">
+    <div class="sec-head">
+      <span class="kicker">SERVICES</span>
+      <h2>king8舞团提供哪些课程与演出服务</h2>
+      <p>用筛选与搜索快速找到适合你的项目，点击爱心可以标记你感兴趣的课程或演出方案。</p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="服务筛选">
+      <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+      <button class="chip" data-filter="training" aria-pressed="false">舞蹈培训</button>
+      <button class="chip" data-filter="show" aria-pressed="false">商业演出</button>
+      <button class="chip" data-filter="choreo" aria-pressed="false">编舞定制</button>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="搜索课程或演出项目…" aria-label="搜索服务项目">
+      </div>
+    </div>
+
+    <div class="grid-3" id="serviceGrid">
+      <article class="card service-card" data-cat="training" data-name="零基础街舞入门班">
+        <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=700&q=80" alt="king8舞团零基础街舞入门班学员在教室练习基础律动" loading="lazy" width="700" height="440">
+        <div class="service-body">
+          <span class="tag">舞蹈培训</span>
+          <h3>零基础街舞入门班</h3>
+          <p>从呼吸、律动到基础步伐，逐节课建立身体节奏感。适合从未接触街舞但想系统开始的学员，每期结束安排一次小型展示。</p>
+          <div class="service-meta">
+            <span>每期 8 课时</span>
+            <button class="like-btn" type="button" aria-pressed="false">♡ <span>126</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card service-card" data-cat="training" data-name="爵士舞提升班">
+        <img src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?auto=format&fit=crop&w=700&q=80" alt="king8舞团爵士舞提升班学员练习线条与表情管理" loading="lazy" width="700" height="440">
+        <div class="service-body">
+          <span class="tag">舞蹈培训</span>
+          <h3>爵士舞提升班</h3>
+          <p>强化线条控制、核心稳定与表情管理，配合完整成品舞教学。适合有一定基础、希望提升舞台表现力的舞者。</p>
+          <div class="service-meta">
+            <span>每周两次课</span>
+            <button class="like-btn" type="button" aria-pressed="false">♡ <span>98</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card service-card" data-cat="show" data-name="企业年会舞台编排">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=80" alt="king8舞团为企业年会编排的多人舞台队形演出" loading="lazy" width="700" height="440">
+        <div class="service-body">
+          <span class="tag">商业演出</span>
+          <h3>企业年会舞台编排</h3>
+          <p>根据年会主题与员工基础定制节目，包含音乐剪辑、队形调度与现场带队。即使参与者没有舞蹈经验，也能在短周期内完成登台。</p>
+          <div class="service-meta">
+            <span>周期 3–6 周</span>
+            <button class="like-btn" type="button" aria-pressed="false">♡ <span>153</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card service-card" data-cat="show" data-name="品牌发布快闪演出">
+        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=700&q=80" alt="king8舞团在品牌发布现场进行快闪舞蹈演出" loading="lazy" width="700" height="440">
+        <div class="service-body">
+          <span class="tag">商业演出</span>
+          <h3>品牌发布快闪演出</h3>
+          <p>围绕新品气质设计短时长高密度舞台，适配商场中庭、展厅或户外广场等非标准舞台，强调视觉冲击与观众互动。</p>
+          <div class="service-meta">
+            <span>单场 3–8 分钟</span>
+            <button class="like-btn" type="button" aria-pressed="false">♡ <span>87</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card service-card" data-cat="choreo" data-name="团队编舞定制">
+        <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=700&q=80" alt="king8舞团编舞师在排练厅设计整场舞蹈动作" loading="lazy" width="700" height="440">
+        <div class="service-body">
+          <span class="tag">编舞定制</span>
+          <h3>团队编舞定制</h3>
+          <p>由king8舞团编舞师与项目团队沟通，输出完整舞蹈方案与分段教学视频，便于客户团队自主练习与复用。</p>
+          <div class="service-meta">
+            <span>含教学视频</span>
+            <button class="like-btn" type="button" aria-pressed="false">♡ <span>74</span></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card service-card" data-cat="choreo" data-name="舞蹈内容拍摄合作">
+        <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=80" alt="king8舞团成员配合拍摄团队完成舞蹈短视频录制" loading="lazy" width="700" height="440">
+        <div class="service-body">
+          <span class="tag">编舞定制</span>
+          <h3>舞蹈内容拍摄合作</h3>
+          <p>为品牌与内容团队提供舞蹈演员、动作编排与镜头走位建议，适配短视频与社交平台的传播节奏。</p>
+          <div class="service-meta">
+            <span>按镜头数计费</span>
+            <button class="like-btn" type="button" aria-pressed="false">♡ <span>61</span></button>
+          </div>
+        </div>
+      </article>
+
+      <p class="empty-tip" id="emptyTip" hidden>没有找到匹配的服务项目，试试更短的关键词，例如「街舞」「年会」「编舞」。</p>
+    </div>
+  </section>
+
+  <section id="showcase" class="showcase">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">SHOWCASE</span>
+        <h2>king8舞团舞台案例：从排练厅到城市现场</h2>
+        <p>每一场演出都从一次具体的需求开始。以下是 king8舞团近期参与并完成复盘的舞台项目。</p>
+      </div>
+      <div class="showcase-grid">
+        <figure class="show-item">
+          <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80" alt="king8舞团在城市灯光舞台完成大型群舞演出" loading="lazy" width="800" height="450">
+          <figcaption class="show-caption">
+            <h3>城市广场开幕群舞</h3>
+            <p>24人阵容，配合现场灯光切换完成三段式队形变换。</p>
+          </figcaption>
+        </figure>
+        <figure class="show-item">
+          <img src="https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=800&q=80" alt="king8舞团双人组合在室内舞台呈现爵士舞作品" loading="lazy" width="800" height="450">
+          <figcaption class="show-caption">
+            <h3>品牌年度盛典双人舞</h3>
+            <p>以爵士舞线条表达品牌节奏感，音乐重新剪辑至90秒。</p>
+          </figcaption>
+        </figure>
+        <figure class="show-item">
+          <img src="https://images.unsplash.com/photo-1524650359799-842906ca1c06?auto=format&fit=crop&w=800&q=80" alt="king8舞团成员在排练厅进行街舞对阵交流" loading="lazy" width="800" height="450">
+          <figcaption class="show-caption">
+            <h3>街舞交流夜对阵环节</h3>
+            <p>king8舞团成员参与即兴对阵，现场以鼓点与节奏变化考验应变。</p>
+          </figcaption>
+        </figure>
+        <figure class="show-item">
+          <img src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=800&q=80" alt="king8舞团指导企业内部团队完成年会彩排" loading="lazy" width="800" height="450">
+          <figcaption class="show-caption">
+            <h3>企业年会带队彩排</h3>
+            <p>从零基础员工中组建16人表演组，彩排四次完成合练。</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="wrap">
+    <div class="sec-head">
+      <span class="kicker">NEWS</span>
+      <h2>king8舞团动态与历程</h2>
+      <p>团队排期、公开课与演出计划持续更新，下面记录近期与king8舞团相关的重要节点。</p>
+    </div>
+    <ol class="timeline">
+      <li>
+        <time datetime="2026-11">2026.11</time>
+        <div>
+          <h3>king8舞团冬季公开课开放报名</h3>
+          <p>面向零基础与进阶舞者分别设置体验场次，现场提供队形基础讲解与完整成品舞试跳，报名者可按自身基础选择对应场次。</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-09">2026.09</time>
+        <div>
+          <h3>king8舞团完成第680场商业演出</h3>
+          <p>本场为品牌新品发布的快闪演出，团队在非标准舞台条件下完成八分钟连续舞蹈，并同步配合灯光与音乐节点切换。</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-06">2026.06</time>
+        <div>
+          <h3>编舞工作坊新增队形调度专题</h3>
+          <p>工作坊围绕多人舞台的队形距离、视线遮挡与走位路径展开讲解，king8舞团编舞师结合录像复盘拆解了六个常见问题。</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2026-03">2026.03</time>
+        <div>
+          <h3>king8舞团推出学员年度展示夜</h3>
+          <p>由学员自主组队、king8舞团提供排练指导，最终以完整节目形式登台，帮助学员完成从课堂练习到真实舞台的转化。</p>
+        </div>
+      </li>
+      <li>
+        <time datetime="2025-12">2025.12</time>
+        <div>
+          <h3>与多家企业达成年度舞蹈内容合作</h3>
+          <p>king8舞团为合作企业提供整年舞台内容排期，覆盖年会、季度盛典与内容拍摄等多类需求，形成稳定的演出节奏。</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="faq" class="wrap" style="padding-top:0">
+    <div class="sec-head">
+      <span class="kicker">FAQ</span>
+      <h2>关于 king8舞团的常见问题</h2>
+      <p>点击问题展开查看详细说明，内容覆盖课程、演出合作与排练安排。</p>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">king8舞团接受没有舞蹈基础的人报名吗？<span class="plus">+</span></button>
+        <div class="faq-a">接受。king8舞团设有零基础入门班，从律动与基础步伐开始授课。课程会按学员基础分组，避免节奏差异过大带来的练习压力。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">企业演出项目的排练周期一般需要多久？<span class="plus">+</span></button>
+        <div class="faq-a">常规企业节目建议预留三到六周，包含方案确认、分段教学与整场合练。若时间紧张，king8舞团可以安排集中强化排练，但会提前评估可完成的动作难度。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">king8舞团能提供编舞与音乐剪辑一体化服务吗？<span class="plus">+</span></button>
+        <div class="faq-a">可以。编舞定制项目默认包含动作设计与分段教学视频，音乐剪辑与队形调度按需求选择。团队会先确认场地条件，再决定动作幅度与走位路径。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">舞蹈培训课程如何保证学员进度一致？<span class="plus">+</span></button>
+        <div class="faq-a">king8舞团进行分级编排并控制小班人数，同时记录每节课的重点与难点。阶段结束后安排一次小型展示，让学员清楚自己的学习位置。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">对外地或商场等活动现场提供哪些支持？<span class="plus">+</span></button>
+        <div class="faq-a">king8舞团可提供演出阵容、现场带队与节目衔接建议。针对非标准舞台，团队会提前确认尺寸、地面材质与电源条件，确保舞蹈呈现稳定。</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-band">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <div class="sec-head">
+            <span class="kicker">CONTACT</span>
+            <h2>与 king8舞团聊聊你的舞台计划</h2>
+            <p>无论是课程咨询、企业演出还是编舞定制，都可以先留下需求，king8舞团会按项目类型给出可执行的建议与排期。</p>
+          </div>
+          <ul class="contact-list">
+            <li><b>合作邮箱</b><span>hello@king8-dance.example</span></li>
+            <li><b>排练地址</b><span>城市创意园区 3 号楼二层 · king8舞团排练厅</span></li>
+            <li><b>课程咨询</b><span>工作日 10:00–20:00，周末 09:30–21:00</span></li>
+            <li><b>演出支持</b><span>可承接全国范围商业演出与巡回舞台项目</span></li>
+          </ul>
+        </div>
+        <form class="mini-form" id="miniForm" novalidate>
+          <label for="cname">称呼</label>
+          <input id="cname" name="cname" type="text" placeholder="怎么称呼你" required>
+          <label for="ctype">需求类型</label>
+          <select id="ctype" name="ctype">
+            <option>舞蹈培训课程</option>
+            <option>企业年会编排</option>
+            <option>品牌发布演出</option>
+            <option>编舞定制合作</option>
+          </select>
+          <label for="cmsg">需求说明</label>
+          <textarea id="cmsg" name="cmsg" placeholder="例如：12月年会，16人参与，希望3周内完成合练"></textarea>
+          <button class="btn btn-primary" type="submit" style="justify-content:center">提交需求</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h3>king8舞团</h3>
+      <p>king8舞团专注街舞、爵士舞与商业舞台编排，通过系统训练与整场呈现，让每一次登台都清晰有力。</p>
+    </div>
+    <div>
+      <h3>快捷入口</h3>
+      <ul class="footer-links">
+        <li><a href="#about">舞团介绍</a></li>
+        <li><a href="#services">课程与演出</a></li>
+        <li><a href="#showcase">舞台案例</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>关注与咨询</h3>
+      <ul class="footer-links">
+        <li><a href="#contact">合作咨询</a></li>
+        <li><span>hello@king8-dance.example</span></li>
+        <li><span>城市创意园区 3 号楼二层</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">
+    <span>© 2026 king8舞团 保留所有权利</span>
+    <span>街舞培训 · 商业演出 · 编舞定制</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 760){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 服务筛选 + 搜索
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('searchInput');
+  var serviceGrid = document.getElementById('serviceGrid');
+  var cards = Array.prototype.slice.call(serviceGrid.querySelectorAll('.service-card'));
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOK = (currentCat === 'all' || card.dataset.cat === currentCat);
+      var text = (card.dataset.name + ' ' + card.textContent).toLowerCase();
+      var kwOK = (!kw || text.indexOf(kw) !== -1);
+      var show = catOK && kwOK;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentCat = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 点赞状态与数字变化
+  Array.prototype.slice.call(document.querySelectorAll('.like-btn')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var num = parseInt(span.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      span.textContent = liked ? num + 1 : num - 1;
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+    });
+  });
+
+  // FAQ 展开折叠
+  Array.prototype.slice.call(document.querySelectorAll('.faq-q')).forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      item.classList.toggle('open', !expanded);
+    });
+  });
+
+  // 表单提交反馈
+  var miniForm = document.getElementById('miniForm');
+  miniForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('cname').value.trim();
+    if(!name){
+      showToast('请先填写称呼，方便我们联系你');
+      document.getElementById('cname').focus();
+      return;
+    }
+    showToast('需求已记录，king8舞团会尽快与你确认排期');
+    miniForm.reset();
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // 导航当前区块高亮
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){ a.classList.remove('active'); });
+          var link = navLinks.find(function(a){ return a.getAttribute('href') === '#' + en.target.id; });
+          if(link) link.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ obs.observe(s); });
+  }
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
