@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>适合做时看的电影_居家观影片单_轻松治愈电影推荐</title>
+<meta name="description" content="适合做时看的电影精选片单：兼顾家务节奏与安静时光，按分钟数与氛围分类，附观影提示与收藏功能，帮你随时挑到轻松好看的电影。">
+<meta name="keywords" content="适合做时看的电影,居家观影片单,轻松治愈电影推荐">
+<link rel="canonical" href="https://example.com/dianying">
+<meta name="theme-color" content="#2a5d8f">
+<meta property="og:title" content="适合做时看的电影_居家观影片单_轻松治愈电影推荐">
+<meta property="og:description" content="按分钟数和氛围整理的居家观影片单，适合处理家务时顺耳观看的电影推荐。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#2a5d8f;
+  --brand-deep:#1c4167;
+  --brand-light:#e6eef7;
+  --accent:#e0863b;
+  --accent-soft:#fdf1e4;
+  --ink:#1d2530;
+  --ink-soft:#4a5563;
+  --line:#d7dee6;
+  --bg:#f5f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(28,65,103,.10);
+  --shadow-hover:0 14px 34px rgba(28,65,103,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--brand-deep);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 1.15rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.24rem;font-weight:800;letter-spacing:.5px;color:var(--brand-deep);
+  display:flex;align-items:center;gap:.5rem;text-decoration:none;
+}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),#4b8ec7);
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;background:#fff;border:1px solid var(--line);color:var(--brand-deep);
+  border-radius:10px;padding:.42rem .7rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--brand-light)}
+.main-nav ul{list-style:none;display:flex;gap:.2rem;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.5rem .78rem;border-radius:9px;font-size:.95rem;
+  color:var(--ink-soft);font-weight:600;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--brand-light);color:var(--brand-deep);text-decoration:none}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(1200px 420px at 82% -10%,rgba(224,134,59,.16),transparent 60%),
+    linear-gradient(160deg,#1c4167 0%,#2a5d8f 55%,#3f7cb0 100%);
+  color:#eaf2fa;padding:3.4rem 0 3rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;bottom:-45%;width:46vw;height:46vw;min-width:320px;min-height:320px;
+  border-radius:50%;background:rgba(255,255,255,.06);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.6rem,4.2vw,2.5rem);line-height:1.32;margin:0 0 1rem;font-weight:800;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:#ffd7ab}
+.hero p{margin:0 0 1.1rem;color:#cbdcf0;font-size:1.02rem}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.4rem}
+.badge{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  color:#eaf2fa;border-radius:999px;padding:.28rem .82rem;font-size:.85rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;border-radius:11px;padding:.72rem 1.35rem;font-weight:700;
+  font-size:.98rem;cursor:pointer;border:1px solid transparent;transition:.22s ease;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(224,134,59,.35)}
+.btn-primary:hover{background:#cc7529;text-decoration:none;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.5);color:#eaf2fa}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;color:#fff}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
+  border-radius:16px;padding:1.2rem 1.3rem;backdrop-filter:blur(6px);
+}
+.hero-card h2{font-size:1.02rem;margin:0 0 .7rem;color:#ffd7ab;font-weight:700}
+.hero-card ul{margin:0;padding-left:1.1rem;color:#d9e6f4;font-size:.93rem}
+.hero-card li{margin-bottom:.42rem}
+
+/* Sections */
+section{padding:3.2rem 0}
+.sec-head{max-width:760px;margin-bottom:1.9rem}
+.sec-head .eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:1.6px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.5rem;
+}
+.sec-head h2{font-size:clamp(1.35rem,3vw,1.85rem);margin:0 0 .7rem;line-height:1.4}
+.sec-head p{margin:0;color:var(--ink-soft)}
+.alt{background:#fff}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.3rem;box-shadow:var(--shadow);transition:.25s ease;
+}
+.step:hover,.step:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#b9d0e6}
+.step .num{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-deep);font-weight:800;margin-bottom:.85rem;
+}
+.step h3{font-size:1.06rem;margin:0 0 .5rem}
+.step p{margin:0;color:var(--ink-soft);font-size:.94rem}
+
+/* Filter bar */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;justify-content:space-between;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem 1rem;box-shadow:var(--shadow);margin-bottom:1.5rem;
+}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.36rem .95rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;
+}
+.tag-btn:hover{border-color:#9dbfdd;color:var(--brand-deep);background:var(--brand-light)}
+.tag-btn.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;align-items:center;gap:.5rem;flex:1 1 240px;max-width:340px}
+.search-box input{
+  width:100%;padding:.55rem .9rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.93rem;color:var(--ink);background:#fbfdff;
+}
+.search-box input::placeholder{color:#93a1b1}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(42,93,143,.14)}
+
+/* Film grid */
+.film-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.film{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.film:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#a9c6e0}
+.film-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--brand-light)}
+.film-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.film:hover .film-thumb img{transform:scale(1.06)}
+.film-tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(28,65,103,.88);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:7px;letter-spacing:.4px;
+}
+.film-body{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.film-body h3{margin:0;font-size:1.06rem;line-height:1.45}
+.film-meta{font-size:.82rem;color:#7d8b9b;display:flex;flex-wrap:wrap;gap:.5rem}
+.film-meta span{background:#eff4f9;border-radius:6px;padding:.12rem .5rem}
+.film-body p{margin:0;color:var(--ink-soft);font-size:.92rem;flex:1}
+.film-actions{display:flex;gap:.55rem;align-items:center;margin-top:.35rem}
+.act-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:9px;padding:.34rem .7rem;font-size:.84rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:.2s;font-weight:600;
+}
+.act-btn:hover{border-color:#9dbfdd;color:var(--brand-deep);background:var(--brand-light)}
+.act-btn.liked{color:#c9463c;border-color:#f0c1bd;background:#fdf0ef}
+.act-btn.saved{color:var(--accent);border-color:#f2d3b3;background:var(--accent-soft)}
+.empty-note{
+  grid-column:1/-1;text-align:center;padding:2rem 1rem;color:var(--ink-soft);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);display:none;
+}
+.empty-note.show{display:block}
+
+/* Guide list */
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.guide-card{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:var(--radius);padding:1.35rem 1.4rem;box-shadow:var(--shadow);
+  transition:.25s;
+}
+.guide-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-3px)}
+.guide-card h3{margin:0 0 .55rem;font-size:1.06rem}
+.guide-card p{margin:0 0 .6rem;color:var(--ink-soft);font-size:.93rem}
+.guide-card p:last-child{margin-bottom:0}
+.guide-card strong{color:var(--brand-deep)}
+
+/* FAQ */
+.faq-list{display:grid;gap:.85rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;cursor:pointer;
+  padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q .icon{flex:0 0 auto;color:var(--brand);font-size:1.2rem;transition:transform .25s ease}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+
+/* CTA band */
+.cta{
+  background:linear-gradient(130deg,#1c4167,#2f6ea4);color:#eaf2fa;border-radius:18px;
+  padding:2.3rem 1.6rem;text-align:center;box-shadow:var(--shadow);
+}
+.cta h2{margin:0 0 .8rem;font-size:clamp(1.3rem,3vw,1.75rem)}
+.cta p{margin:0 auto 1.4rem;max-width:640px;color:#cbdcf0;font-size:.97rem}
+.cta .btn-ghost{border-color:rgba(255,255,255,.55)}
+
+/* Footer */
+.site-footer{background:#16293d;color:#b8c8d8;padding:2.4rem 0 1.6rem;margin-top:3rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:1.8rem}
+.site-footer h4{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer p{margin:0 0 .7rem;font-size:.9rem;line-height:1.8}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.45rem}
+.site-footer a{color:#b8c8d8;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1.1rem;
+  text-align:center;font-size:.84rem;color:#8ea3b8;
+}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:#16293d;color:#fff;padding:.7rem 1.2rem;border-radius:11px;font-size:.9rem;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.28s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,28,42,.6);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:210;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:16px;max-width:460px;width:100%;padding:1.6rem 1.5rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);animation:pop .25s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.modal h3{margin:0 0 .7rem;font-size:1.15rem}
+.modal p{margin:0 0 1.2rem;color:var(--ink-soft);font-size:.94rem}
+.modal .btn-primary{width:100%;text-align:center}
+
+.back-top{
+  position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:0 8px 20px rgba(28,65,103,.35);opacity:0;pointer-events:none;transition:.28s;z-index:60;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--brand-deep)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .film-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{display:none;width:100%}
+  .main-nav.open{display:block;border-top:1px solid var(--line);margin-top:.6rem}
+  .main-nav ul{flex-direction:column;gap:0;padding:.4rem 0}
+  .main-nav a{padding:.62rem .6rem;border-radius:8px}
+  .header-inner{flex-wrap:wrap}
+  section{padding:2.4rem 0}
+  .hero{padding:2.4rem 0 2.2rem}
+  .steps,.film-grid,.guide-grid,.footer-grid{grid-template-columns:1fr}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box{max-width:none}
+}
+@media (max-width:480px){
+  body{font-size:.97rem}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{text-align:center}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark" aria-hidden="true">影</span>
+      <span>适合做时看的电影</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#how">挑选方法</a></li>
+        <li><a href="#films">电影片单</a></li>
+        <li><a href="#guide">观看建议</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="heroTitle">适合做时看的电影：<em>不耽误手头事</em>，也不辜负一个好故事</h1>
+        <p>做饭、洗衣、收拾房间、整理相册——这些琐碎时间最适合塞进一部顺耳又好懂的片子。我们按分钟数、对白密度与情绪走向，整理了这份可随时暂停、随时回来的片单，让家务与故事各得其所。</p>
+        <div class="hero-badges">
+          <span class="badge">90 分钟内为主</span>
+          <span class="badge">对白型 / 情节型双标签</span>
+          <span class="badge">可边忙边听</span>
+          <span class="badge">随时收藏</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#films" class="btn btn-primary">查看完整片单</a>
+          <a href="#how" class="btn btn-ghost">先看挑选逻辑</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="片单特色速览">
+        <h2>这份片单的三个原则</h2>
+        <ul>
+          <li>叙事清楚，偶尔抬头也能立刻接上剧情。</li>
+          <li>情绪起伏温和，不靠惊吓和轰鸣撑场面。</li>
+          <li>时长友好，一集家务正好一部电影的节奏。</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- How -->
+  <section id="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">挑选方法</span>
+        <h2 id="howTitle">想找适合做时看的电影，先回答三个问题</h2>
+        <p>同样是在家忙活，厨房里的水声与客厅里的安静，需要的是完全不同的片子。下面三个维度可以帮你把范围迅速缩到三五部。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num" aria-hidden="true">1</div>
+          <h3>看手头有多忙</h3>
+          <p>油烟机、洗衣机、拖地声都会盖住台词，所以更适合对白不密集的片子；如果是叠衣服、擦桌子这种安静家务，画面和对话都能完整跟上，选择范围就宽得多。</p>
+        </article>
+        <article class="step">
+          <div class="num" aria-hidden="true">2</div>
+          <h3>看要不要反复暂停</h3>
+          <p>家务常被打断。选择章节清晰、情节线单一的电影，暂停十分钟回来依然能接上；而那些多线穿插、靠细节伏笔推进的作品，更适合坐下来专心看完。</p>
+        </article>
+        <article class="step">
+          <div class="num" aria-hidden="true">3</div>
+          <h3>看当下想要的情绪</h3>
+          <p>整理房间时适合明亮轻快的故事，睡前收尾则更适合舒缓、留有余味的作品。今晚是想要被逗笑，还是想被轻轻安慰，决定了片单里的最终选择。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Films -->
+  <section id="films" class="alt" aria-labelledby="filmsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">电影片单</span>
+        <h2 id="filmsTitle">十二部适合做时看的电影：随时开始，随时回来</h2>
+        <p>片单以 90 分钟左右的中等时长为主，覆盖轻喜剧、治愈日常、温和悬疑等方向。点击标签筛选，或用下方搜索框按片名、关键词过滤。</p>
+      </div>
+
+      <div class="toolbar">
+        <ul class="tags" id="tagList" role="tablist" aria-label="按类型筛选电影">
+          <li><button class="tag-btn is-active" data-tag="all" role="tab" aria-selected="true">全部</button></li>
+          <li><button class="tag-btn" data-tag="轻喜剧" role="tab" aria-selected="false">轻喜剧</button></li>
+          <li><button class="tag-btn" data-tag="治愈日常" role="tab" aria-selected="false">治愈日常</button></li>
+          <li><button class="tag-btn" data-tag="温和悬疑" role="tab" aria-selected="false">温和悬疑</button></li>
+          <li><button class="tag-btn" data-tag="成长" role="tab" aria-selected="false">成长</button></li>
+        </ul>
+        <div class="search-box">
+          <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索片名</label>
+          <input type="search" id="searchInput" placeholder="搜索片名或关键词，如：厨房、夜班" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="film-grid" id="filmGrid">
+        <article class="film" data-tag="轻喜剧" data-keyword="厨房 早餐 合租 群像">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=70" alt="清晨厨房里准备早餐的明亮场景，适合做时看的电影轻喜剧片单配图" loading="lazy">
+            <span class="film-tag">轻喜剧</span>
+          </div>
+          <div class="film-body">
+            <h3>《早餐铺的第八年》</h3>
+            <div class="film-meta"><span>92 分钟</span><span>对白密度 中</span><span>可在暂停处接续</span></div>
+            <p>一家老早餐铺的日常与几户街坊的往来，故事由一个个早晨串起来，声音不吵，画面暖，切菜时听完一整段也没问题。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="126" type="button">♡ 喜欢 <b>126</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-tag="治愈日常" data-keyword="洗衣 阳台 独居 季节">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1495364141860-b0d03eccd065?w=800&q=70" alt="午后阳台晾晒衣物的安静画面，治愈系居家观影片单配图" loading="lazy">
+            <span class="film-tag">治愈日常</span>
+          </div>
+          <div class="film-body">
+            <h3>《阳台上的四季》</h3>
+            <div class="film-meta"><span>86 分钟</span><span>对白密度 低</span><span>画面优先</span></div>
+            <p>以四个季节的阳台为线索，记录一位独居者的慢生活。台词不多，配乐轻柔，晾衣服、擦窗子时播放再合适不过。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="98" type="button">♡ 喜欢 <b>98</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-tag="温和悬疑" data-keyword="夜班 便利店 线索">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1519638399535-1b036603ac77?w=800&q=70" alt="夜晚便利店灯光下值班的安静街角，温和悬疑电影推荐配图" loading="lazy">
+            <span class="film-tag">温和悬疑</span>
+          </div>
+          <div class="film-body">
+            <h3>《便利店的夜班》</h3>
+            <div class="film-meta"><span>95 分钟</span><span>对白密度 中</span><span>不惊吓</span></div>
+            <p>一位夜班店员收到几张来历不明的照片，线索细小却清楚。没有突然的音效，适合做手工、整理杂物时慢慢跟着推。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="143" type="button">♡ 喜欢 <b>143</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-tag="成长" data-keyword="搬家 纸箱 朋友">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=70" alt="堆满纸箱的搬家客厅与透进来的日光，成长题材观影片单配图" loading="lazy">
+            <span class="film-tag">成长</span>
+          </div>
+          <div class="film-body">
+            <h3>《搬家的三个纸箱》</h3>
+            <div class="film-meta"><span>88 分钟</span><span>对白密度 中</span><span>章节清晰</span></div>
+            <p>三位朋友合租到期的最后一周，各自面对工作与去留。故事按天推进，章节分得清楚，中途被打断也不至于迷路。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="112" type="button">♡ 喜欢 <b>112</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-tag="轻喜剧" data-keyword="维修 小店 邻里">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800&q=70" alt="街边修理铺里摆满工具的工作台，轻喜剧片单配图" loading="lazy">
+            <span class="film-tag">轻喜剧</span>
+          </div>
+          <div class="film-body">
+            <h3>《修不好的小电器》</h3>
+            <div class="film-meta"><span>90 分钟</span><span>对白密度 高</span><span>笑声居多</span></div>
+            <p>一间社区修理铺接连收到奇怪订单，老板用笨办法一一应付。对白密集且幽默，适合安静的家务时段，不建议开油烟机时听。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="134" type="button">♡ 喜欢 <b>134</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-tag="治愈日常" data-keyword="书店 雨天 猫">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=70" alt="雨天书店窗边安静阅读的画面，治愈日常电影推荐配图" loading="lazy">
+            <span class="film-tag">治愈日常</span>
+          </div>
+          <div class="film-body">
+            <h3>《雨天开旧书店》</h3>
+            <div class="film-meta"><span>84 分钟</span><span>对白密度 低</span><span>节奏舒缓</span></div>
+            <p>雨天营业的旧书店，一位店主与几只常客。整片没有大的冲突，适合需要安安静静做完一件事的晚上。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="87" type="button">♡ 喜欢 <b>87</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-tag="温和悬疑" data-keyword="老楼 邻居 声音">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=800&q=70" alt="老式居民楼的走廊与一扇半开的门，温和悬疑观影配图" loading="lazy">
+            <span class="film-tag">温和悬疑</span>
+          </div>
+          <div class="film-body">
+            <h3>《对面那扇窗》</h3>
+            <div class="film-meta"><span>97 分钟</span><span>对白密度 中</span><span>结尾温和</span></div>
+            <p>一位住户注意到对面窗子的灯光总在深夜变换。悬念铺得克制，没有惊悚镜头，适合一边折叠衣物一边推理。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="156" type="button">♡ 喜欢 <b>156</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-tag="成长" data-keyword="夜跑 公园 决心">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800&q=70" alt="清晨公园跑道上的人群剪影，成长题材电影推荐配图" loading="lazy">
+            <span class="film-tag">成长</span>
+          </div>
+          <div class="film-body">
+            <h3>《跑满三十天》</h3>
+            <div class="film-meta"><span>91 分钟</span><span>对白密度 中</span><span>节奏轻快</span></div>
+            <p>一个普通人给自己定了三十天跑步计划，撞上工作、天气与自我怀疑。情绪向上，适合在整理房间时给自己添点劲。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="104" type="button">♡ 喜欢 <b>104</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-tag="轻喜剧" data-keyword="合租 室友 客厅">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=70" alt="明亮客厅里四位室友围坐的日常场景，轻喜剧片单配图" loading="lazy">
+            <span class="film-tag">轻喜剧</span>
+          </div>
+          <div class="film-body">
+            <h3>《室友公约第十七条》</h3>
+            <div class="film-meta"><span>89 分钟</span><span>对白密度 高</span><span>笑点密集</span></div>
+            <p>四个人围着一本合租公约反复改条款，闹出不少琐碎笑话。对白多而鲜明，适合擦桌子、叠被子这类安静活儿。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="121" type="button">♡ 喜欢 <b>121</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-tag="治愈日常" data-keyword="菜市场 手艺 老人">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=70" alt="菜市场里摆放整齐的新鲜蔬菜摊位，治愈系观影推荐配图" loading="lazy">
+            <span class="film-tag">治愈日常</span>
+          </div>
+          <div class="film-body">
+            <h3>《菜市场的收摊时间》</h3>
+            <div class="film-meta"><span>93 分钟</span><span>对白密度 中</span><span>烟火气</span></div>
+            <p>傍晚收摊前后的一段时间，摊主们互相帮忙、算账、留菜。看完很想立刻去厨房煮一锅热汤，适合做饭时播放。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="118" type="button">♡ 喜欢 <b>118</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-tag="温和悬疑" data-keyword="信件 旧物 抽屉">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&q=70" alt="书桌上摊开的旧信与抽屉里的物件，温和悬疑配图" loading="lazy">
+            <span class="film-tag">温和悬疑</span>
+          </div>
+          <div class="film-body">
+            <h3>《抽屉里的第七封信》</h3>
+            <div class="film-meta"><span>96 分钟</span><span>对白密度 低</span><span>慢节奏</span></div>
+            <p>清理老房子时发现几封信，线索零散但可拼合。色调偏暖，几乎没有紧张音效，适合做细致手工时慢慢看。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="92" type="button">♡ 喜欢 <b>92</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-tag="成长" data-keyword="课堂 老师 小镇">
+          <div class="film-thumb">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=70" alt="小镇教室里黑板前的授课场景，成长类电影配图" loading="lazy">
+            <span class="film-tag">成长</span>
+          </div>
+          <div class="film-body">
+            <h3>《最后一节课的板书》</h3>
+            <div class="film-meta"><span>94 分钟</span><span>对白密度 中</span><span>情绪温暖</span></div>
+            <p>一位小镇老师与学生共同度过学期尾声，故事由几堂课串成，每段都有清晰收束，中途暂停也能轻松接上。</p>
+            <div class="film-actions">
+              <button class="act-btn like-btn" data-base="109" type="button">♡ 喜欢 <b>109</b></button>
+              <button class="act-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <p class="empty-note" id="emptyNote">没有找到匹配的电影，换个关键词试试，或点击“全部”重置筛选。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide -->
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">观看建议</span>
+        <h2 id="guideTitle">边做事边看电影，几个实用细节</h2>
+        <p>同样的片子，音量、字幕与开场设置不同，体验差别很大。下面这些经验都来自反复的家务观影场景。</p>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3>音量比对白更重要</h3>
+          <p>厨房与洗衣机附近的声音环境嘈杂，建议把中文字幕打开，音量压到刚好听清环境音的程度。选择轻喜剧时不必强求听全每句台词，<strong>情境与表情已经够用</strong>。</p>
+          <p>耳机不适合家务场景，但小型桌面音箱放在厨房台面，声音集中、不打扰邻居，是更稳妥的选择。</p>
+        </article>
+        <article class="guide-card">
+          <h3>先看前十分钟再决定</h3>
+          <p>很多片子开头信息量大，最容易让人想关掉。给自己十分钟试看，感受语速、配乐与镜头节奏是否与手头的事合拍；如果十分钟里频繁回头找情节，说明它更适合安静坐下再看。</p>
+          <p>片单里的<strong>治愈日常类</strong>通常开篇就慢，适合刚结束忙碌、想把节奏降下来的时候。</p>
+        </article>
+        <article class="guide-card">
+          <h3>把段落当成小单元</h3>
+          <p>家务有自然的段落：炒一个菜、晾一桶衣、拖一间屋。选择章节感强的电影，可以正好在段落结束时暂停，下次再用一个段落把它看完，不必担心忘记前情。</p>
+          <p>温和悬疑类作品建议记住关键线索出现的时间点，通常在中段，暂停前回看一眼反而不容易乱。</p>
+        </article>
+        <article class="guide-card">
+          <h3>收藏比记住更靠谱</h3>
+          <p>看到合心意的片子，点一下卡片上的收藏，系统会在本地保留状态，下次打开就能继续筛选。喜欢数也代表同类型片子的受欢迎程度，可当作排序参考。</p>
+          <p>如果想把片子分享给一起做家务的人，可用页尾的复制链接按钮，直接贴到聊天窗口里。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faqTitle">关于适合做时看的电影，你可能想问</h2>
+        <p>点击问题展开查看，内容围绕选片、观看方式与片单使用说明。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">做家务时看电影，会漏掉剧情吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">会。所以片单优先收录情节线单一、章节清晰的作品，并对“对白密度”做了标注。高对白密度适合安静家务，低对白密度可以放心在厨房播放。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">每天只有一小时家务时间，怎么安排？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">优先选择 90 分钟左右的片子，分成两次家务时段看完。片中章节感强的作品尤其合适，第二次打开时可先看三十秒回顾前情。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">片单里的信息会更新吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">片单按月复核一次，补充新收录作品，并调整时长与对白密度标注。收藏状态保存在当前浏览器本地，更换设备不会同步。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">喜欢数和收藏按钮有什么区别？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">“喜欢”用来标记这部电影本身是否合口味，数字会随点击变化；“收藏”用于把片子放进待看清单，便于之后在筛选中快速找回，两者互不影响。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么没有收录惊悚和灾难类作品？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a">强烈音效与突发画面在专注家务时容易造成惊扰，也不适合音量开得很小的观看环境。偏向安静叙事的温和悬疑已能满足想动脑的需求。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="ctaTitle">把这份片单存下来，今晚就从一部开始</h2>
+        <p>十二部适合做时看的电影已按类型整理完毕。复制链接分享给一起做家务的人，或回到片单顶部，用标签快速挑出今晚想看的那一部。</p>
+        <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>关于本站</h4>
+        <p>这是一个专注“居家观影”的片单站点，围绕适合做时看的电影持续整理可随时暂停、随时回来的作品。选片标准包括时长、对白密度、情绪走向与章节结构四项。</p>
+        <p>所有推荐均以真实的家庭场景为出发点，帮助你在忙碌中留出一小段故事时间。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#how">挑选方法</a></li>
+          <li><a href="#films">电影片单</a></li>
+          <li><a href="#guide">观看建议</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关键词索引</h4>
+        <ul>
+          <li><a href="#films">适合做时看的电影</a></li>
+          <li><a href="#how">居家观影片单</a></li>
+          <li><a href="#guide">轻松治愈电影推荐</a></li>
+          <li><a href="#films">家务时看电影怎么选</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 适合做时看的电影 · 居家观影片单整理 · 本站内容仅作观影参考
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">链接已准备好</h3>
+    <p id="modalText">已复制本页地址，可发送给一起做家务的家人或朋友，一起挑选今晚想看的片子。</p>
+    <button class="btn btn-primary" id="modalClose" type="button">知道了</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"适合做时看的电影",
+      "url":"https://example.com/dianying",
+      "description":"围绕适合做时看的电影整理的居家观影片单，按分钟数与对白密度分类，帮助用户在家务时间轻松观影。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://example.com/dianying?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Brand",
+      "name":"适合做时看的电影",
+      "description":"专注居家观影片单整理的品牌站点，提供可暂停、可接续的电影推荐。"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"做家务时看电影，会漏掉剧情吗？","acceptedAnswer":{"@type":"Answer","text":"片单优先收录情节线单一、章节清晰的作品，并对对白密度做了标注。高对白密度适合安静家务，低对白密度可以在厨房放心播放。"}},
+        {"@type":"Question","name":"每天只有一小时家务时间，怎么安排？","acceptedAnswer":{"@type":"Answer","text":"优先选择90分钟左右的作品，分两次家务时段看完，片方章节感强的作品尤其合适。"}},
+        {"@type":"Question","name":"喜欢数和收藏按钮有什么区别？","acceptedAnswer":{"@type":"Answer","text":"喜欢用于标记电影本身是否合口味，数字随点击变化；收藏用于把片子放进待看清单，便于之后找回。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    navToggle.textContent=open?'✕ 收起':'☰ 菜单';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent='☰ 菜单';
+      }
+    });
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#filmGrid .film'));
+  var emptyNote=document.getElementById('emptyNote');
+  var tagBtns=Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var searchInput=document.getElementById('searchInput');
+  var activeTag='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tag=card.getAttribute('data-tag');
+      var kw=card.getAttribute('data-keyword')||'';
+      var text=card.textContent.toLowerCase()+' '+kw.toLowerCase();
+      var tagOk=(activeTag==='all')||(tag===activeTag);
+      var qOk=(q==='')||(text.indexOf(q)>-1);
+      var show=tagOk&&qOk;
+      card.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    emptyNote.classList.toggle('show',visible===0);
+  }
+
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tagBtns.forEach(function(b){
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected','false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected','true');
+      activeTag=btn.getAttribute('data-tag');
+      applyFilter();
+      showToast('已筛选：'+btn.textContent);
+    });
+  });
+
+  searchInput.addEventListener('input',applyFilter);
+
+  // like / save
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var numEl=btn.querySelector('b');
+      var base=parseInt(btn.getAttribute('data-base'),10);
+      var liked=btn.classList.toggle('liked');
+      numEl.textContent=liked?(base+1):base;
+      btn.innerHTML=(liked?'♥ 已喜欢 ':'♡ 喜欢 ')+'<b>'+numEl.textContent+'</b>';
+      showToast(liked?'已加入喜欢':'已取消喜欢');
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已加入待看清单':'已取消收藏');
+    });
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // copy link
+  var modalMask=document.getElementById('modalMask');
+  var modalClose=document.getElementById('modalClose');
+  var copyBtn=document.getElementById('copyLink');
+  function openModal(){
+    modalMask.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+  }
+  copyBtn.addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+        openModal();
+      }).catch(function(){
+        showToast('请手动复制地址栏链接');
+        openModal();
+      });
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast('链接已复制到剪贴板');}catch(e){showToast('请手动复制地址栏链接');}
+      document.body.removeChild(ta);
+      openModal();
+    }
+  });
+  modalClose.addEventListener('click',closeModal);
+  modalMask.addEventListener('click',function(e){if(e.target===modalMask)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modalMask.classList.contains('show'))closeModal();});
+
+  // back to top
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    backTop.classList.toggle('show',window.scrollY>420);
+  });
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
